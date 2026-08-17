@@ -47,14 +47,20 @@ def saveWithEncoding(view, file_name = None, encoding = 'gbk'):
 
 class EventListener(sublime_plugin.EventListener):
     def on_load(self, view):
+        if not view.file_name():
+            return
         gbk2utf8(view)
 
     def on_post_save(self, view):
+        if not view.file_name():
+            return
         if ".dump" in view.file_name():
             file_name = view.file_name()[:-5]
             saveWithEncoding(view, file_name)
 
     def on_close(self,view):
+        if not view.file_name():
+            return
         if ".dump" in view.file_name():
             os.remove(view.file_name())
 
